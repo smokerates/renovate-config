@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 6am on Monday"],
+  "platformAutomerge": true,
+  "automergeType": "branch",
+  "rebaseWhen": "conflicted",
+  "dependencyDashboard": true,
+  "prConcurrentLimit": 10,
+  "helm-values": {
+    "fileMatch": ["(^|/)helm/values.*\\.ya?ml$"]
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch", "minor", "pin", "pinDigest", "digest"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Bundled database/cache majors are dump-and-restore, never auto-merged",
+      "matchPackageNames": ["/postgres/", "/redis/"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["manual-upgrade"]
+    }
+  ]
+}
