@@ -3,8 +3,7 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Berlin",
   "schedule": ["before 6am on Monday"],
-  "platformAutomerge": true,
-  "automergeType": "branch",
+  "automergeType": "pr",
   "rebaseWhen": "conflicted",
   "dependencyDashboard": true,
   "prConcurrentLimit": 10,
@@ -13,19 +12,17 @@
   },
   "packageRules": [
     {
-      "matchUpdateTypes": ["patch", "minor", "pin", "pinDigest", "digest"],
-      "automerge": true
+      "description": "Every update arrives as a pull request and waits for the owner. `automergeType: \"pr\"` on its own would still let Renovate merge its own PR, and `platformAutomerge` would let GitHub do it once checks pass — neither is a review. Automerge is off, so the merge is the review.",
+      "automerge": false
     },
     {
       "matchUpdateTypes": ["major"],
-      "automerge": false,
       "addLabels": ["major"]
     },
     {
-      "description": "Bundled database/cache majors are dump-and-restore, never auto-merged",
+      "description": "Bundled database/cache majors are dump-and-restore; label them for the manual procedure",
       "matchPackageNames": ["/postgres/", "/redis/"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
       "addLabels": ["manual-upgrade"]
     }
   ]
