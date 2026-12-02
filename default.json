@@ -9,7 +9,7 @@
   "dependencyDashboard": true,
   "prConcurrentLimit": 10,
   "helm-values": {
-    "fileMatch": ["(^|/)helm/values.*\\.ya?ml$"]
+    "fileMatch": ["(^|/)helm/(?:.*/)?values.*\\.ya?ml$"]
   },
   "packageRules": [
     {
